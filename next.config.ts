@@ -3,10 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/soulsync-kingdom": [
-      "./soulsync-kingdom-1320/src/current/soulsync-kingdom-1320-v0.2.4-1320web-bridge.html",
+      "./soulsync-kingdom-1320/src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev.html",
     ],
     "/soulsync-kingdom/": [
-      "./soulsync-kingdom-1320/src/current/soulsync-kingdom-1320-v0.2.4-1320web-bridge.html",
+      "./soulsync-kingdom-1320/src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev.html",
     ],
   },
   // Coze / Blueprint Experience OpenAPI paths (`/v1/...`) → Next route handlers.

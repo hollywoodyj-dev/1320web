@@ -12,8 +12,9 @@
 
 | File | Role |
 | --- | --- |
-| `src/current/soulsync-kingdom-1320-v0.2.3-visual-dev.html` | Offline visual-dev checkpoint. **Do not overwrite.** |
-| `src/current/soulsync-kingdom-1320-v0.2.4-1320web-bridge.html` | Bridge build. Official birth → `POST /api/soulsync-kingdom/blueprints/resolve`. Tonight’s traces (no birthday) → `POST /api/soulsync-kingdom/reflect`. |
+| `src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev.html` | **Current** offline handoff candidate (v0.3.9). Clean; no `#selftest`. |
+| `src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev-selftest.html` | Test-only twin (hook line only). |
+| `src/archive-superseded/soulsync-kingdom-1320-v0.2.4-1320web-bridge.html` | Prior bridge build (archived 2026-12-14). Official birth → `POST /api/soulsync-kingdom/blueprints/resolve`. Reflect → `POST /api/soulsync-kingdom/reflect`. |
 | `REQUEST_FOR_1320WEB_AGENT.md` | Forward this to the 1320web workspace agent. Those two routes do **not** exist yet. |
 | `src/frozen-baseline-v0.2.2/` | Read-only baseline. |
 | `docs/data/SoulSync_Kingdom_1320_Data_Pack_for_Claude_v0.2.3.md` | Official Data Pack. Input sources only — not arithmetic. |

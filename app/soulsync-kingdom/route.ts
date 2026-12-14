@@ -6,12 +6,12 @@ import { isSoulSyncKingdomPreviewEnabled } from "@/lib/soulsync-kingdom/preview-
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const BRIDGE_FILE = path.join(
+const GAME_FILE = path.join(
   process.cwd(),
   "soulsync-kingdom-1320",
   "src",
   "current",
-  "soulsync-kingdom-1320-v0.2.4-1320web-bridge.html",
+  "soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev.html",
 );
 
 const PRIVATE_HEADERS = {
@@ -19,7 +19,7 @@ const PRIVATE_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive",
 };
 
-/** GET /soulsync-kingdom — serve the existing SoulSync bridge HTML. Preview only. */
+/** GET /soulsync-kingdom — serve SoulSync Kingdom v0.3.9 (offline handoff). Preview only. */
 export async function GET(request: Request) {
   if (!isSoulSyncKingdomPreviewEnabled(request)) {
     return new NextResponse("Not found.", {
@@ -29,9 +29,9 @@ export async function GET(request: Request) {
   }
 
   try {
-    const html = await readFile(BRIDGE_FILE, "utf8");
-    if (!html.includes("/api/soulsync-kingdom/blueprints/resolve")) {
-      return new NextResponse("Bridge file is not available.", {
+    const html = await readFile(GAME_FILE, "utf8");
+    if (!html.includes("Phase B v0.3.9") || html.includes("window.__ssk")) {
+      return new NextResponse("Game file is not available.", {
         status: 503,
         headers: { ...PRIVATE_HEADERS, "Content-Type": "text/plain; charset=utf-8" },
       });
@@ -41,7 +41,7 @@ export async function GET(request: Request) {
       headers: { ...PRIVATE_HEADERS, "Content-Type": "text/html; charset=utf-8" },
     });
   } catch {
-    return new NextResponse("Bridge file is not available.", {
+    return new NextResponse("Game file is not available.", {
       status: 503,
       headers: { ...PRIVATE_HEADERS, "Content-Type": "text/plain; charset=utf-8" },
     });

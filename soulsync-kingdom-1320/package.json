@@ -1,13 +1,16 @@
 {
   "name": "soulsync-kingdom-1320-handoff",
-  "version": "0.2.3",
+  "version": "0.3.9",
   "private": true,
   "description": "SoulSync Kingdom x 1320 SoulCode - offline single-file prototype handoff. The game itself has zero runtime dependencies.",
   "scripts": {
-    "test": "python3 -I tools/smoke_test.py src/current/soulsync-kingdom-1320-v0.2.3-visual-dev.html src/current/soulsync-kingdom-1320-v0.2.3-visual-dev-selftest.html",
+    "test": "python3 -I tools/smoke_test.py src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev.html src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev-selftest.html",
     "test:frozen": "python3 -I tools/smoke_test.py src/frozen-baseline-v0.2.2/soulsync-kingdom-1320-v0.2.2.html src/frozen-baseline-v0.2.2/soulsync-kingdom-1320-v0.2.2-selftest.html",
-    "extract-assets": "python3 -I tools/extract_inline_assets.py src/current/soulsync-kingdom-1320-v0.2.3-visual-dev.html assets/inline-extracted-regenerated",
-    "verify-hashes": "sha256sum -c SHA256SUMS.txt"
+    "verify-hashes": "sha256sum -c SHA256SUMS.txt",
+    "accept:flow": "python3 -I tests/accept_flow.py",
+    "accept:branches": "python3 -I tests/accept_branches.py",
+    "accept:review-fixes": "python3 -I tests/accept_review_fixes.py",
+    "accept:share-focus-snapshot": "python3 -I tests/accept_share_focus_snapshot.py"
   },
   "devDependencies": {},
   "notes": "Smoke test uses Python Playwright: pip install playwright && playwright install chromium. No npm packages are required."

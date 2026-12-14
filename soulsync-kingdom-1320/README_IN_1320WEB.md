@@ -2,20 +2,22 @@
 
 This folder is a **local working copy** of the SoulSync Kingdom 1320 handoff, placed under `hollywoodyj-dev/1320web` at Founder request (2026-10-30). It is **not** wired into the Next.js site, Preview, or production.
 
-**What this folder is for:** [FUNCTION.md](FUNCTION.md)  
-**What the 1320web site agent must implement:** [REQUEST_FOR_1320WEB_AGENT.md](REQUEST_FOR_1320WEB_AGENT.md)
+**Updated 2026-12-14:** installed Cursor Handoff **v0.3.9** (handoff candidate). Continue from `START_HERE.md`.
 
-- Standalone workspace (older twin on this machine): `C:\Users\hugoz\soulsync-kingdom-1320`
+**What this folder is for:** [FUNCTION.md](FUNCTION.md)  
+**What the 1320web site agent must implement:** [REQUEST_FOR_1320WEB_AGENT.md](REQUEST_FOR_1320WEB_AGENT.md) (routes still pending; bridge HTML archived)
+
+- Twin on this machine: `C:\github\1320-website\web\soulsync-kingdom-1320` (same pack; also unwired)
 - Parent repo: `https://github.com/hollywoodyj-dev/1320web`
-- Bridge build: `src/current/soulsync-kingdom-1320-v0.2.4-1320web-bridge.html` (calls `/api/soulsync-kingdom/*`; those routes are not in this folder)
-- Offline visual-dev file stays at v0.2.3 and must not be overwritten
+- **Current offline clean build:** `src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev.html`  
+  sha256 `cde7af17db06738e4a7f8c5fb301c7b575f16ba5844de7ff0c0eeec79e2e49b7`
+- **Selftest:** `src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev-selftest.html`
+- Prior current files (v0.2.3 visual-dev, v0.2.4 1320web-bridge) moved to `src/archive-superseded/` — do not overwrite frozen v0.2.2
 - Official algorithm stays on the 1320 server. Hosted Preview remains unauthorized
 
-**Not copied here (on purpose):**
+**Not for public ship without Founder approval:**
 
-- Official fixture WebP files (`assets/official-1320-fixture/*.webp`) — fixtures only; authorization to ship with a public site is not confirmed
-- The immutable handoff ZIP — stays in the standalone workspace
+- Official fixture WebP files under `assets/official-1320-fixture/` — fixtures only
+- The immutable handoff ZIP
 
-The fixture **manifest** remains. Do not invent replacement totems.
-
-Read `START_HERE.md` and `docs/cursor/S3_SINGLE_REALM_OFFLINE_PROTOTYPE_BRIEF_2026-10-30.md` before changing game files. Develop in a **new HTML filename**; do not overwrite `src/current/soulsync-kingdom-1320-v0.2.3-visual-dev.html` or frozen v0.2.2.
+Do not invent replacement totems. Do not wire this folder into Preview/production unless Founder authorizes.

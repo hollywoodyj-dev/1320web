@@ -1,6 +1,6 @@
 /**
  * Official Soul Code card images already published with the live report.
- * SoulSync is the same 1320 project, so Preview may point at these paths.
+ * SoulSync is the same 1320 project, so Kingdom may point at these paths.
  * A code outside the published pack, or a code whose file is missing, gets
  * no totem fields. Do not read image bytes here.
  */

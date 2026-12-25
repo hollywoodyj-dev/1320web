@@ -19,7 +19,7 @@ const PRIVATE_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive",
 };
 
-/** GET /soulsync-kingdom — serve SoulSync Kingdom v0.3.10 1320web bridge. Preview only. */
+/** GET /soulsync-kingdom — serve SoulSync Kingdom v0.3.10 1320web bridge. */
 export async function GET(request: Request) {
   if (!isSoulSyncKingdomPreviewEnabled(request)) {
     return new NextResponse("Not found.", {

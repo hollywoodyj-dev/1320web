@@ -1,5 +1,5 @@
 /**
- * Preview-only Kingdom resolve checks. Does not print birth dates.
+ * Kingdom resolve checks. Does not print birth dates.
  * Run: npx tsx scripts/smoke-soulsync-kingdom-resolve.ts
  */
 import { POST as kingdomResolve } from "../app/api/soulsync-kingdom/blueprints/resolve/route";
@@ -137,7 +137,7 @@ async function main() {
       body: JSON.stringify(consentBody(FIXTURE)),
     }),
   );
-  assert(production.status === 404, "production host blocked");
+  assert(production.status === 200, "production host serves official resolve");
 
   const page = await kingdomPage(new Request("http://localhost:3000/soulsync-kingdom/"));
   const html = await page.text();
@@ -151,7 +151,7 @@ async function main() {
   const productionPage = await kingdomPage(
     new Request("https://www.1320soulcode.com/soulsync-kingdom/"),
   );
-  assert(productionPage.status === 404, "production bridge blocked");
+  assert(productionPage.status === 200, "production bridge served");
 
   const coze = await cozeResolve(
     new Request("http://localhost:3000/api/v1/blueprints/resolve", {
@@ -284,7 +284,8 @@ async function main() {
       body: JSON.stringify(reflectBody),
     }),
   );
-  assert(reflectProd.status === 404, "reflect stays off production");
+  assert(reflectProd.status === 200 || reflectProd.status === 503, "production host serves reflect");
+  assert(!JSON.stringify(await readJson(reflectProd)).includes(FIXTURE), "production reflect omits birth date");
 
   if (process.exitCode) throw new Error("smoke failed");
   console.log("PASS soulsync kingdom preview resolve");

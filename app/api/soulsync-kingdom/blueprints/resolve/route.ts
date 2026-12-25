@@ -29,7 +29,7 @@ function errorCode(body: Record<string, unknown>): string {
   return "ok";
 }
 
-/** POST /api/soulsync-kingdom/blueprints/resolve — Preview-only official foundation codes. */
+/** POST /api/soulsync-kingdom/blueprints/resolve — official foundation codes. */
 export async function POST(request: Request) {
   const requestId = createRequestId();
   if (!isSoulSyncKingdomPreviewEnabled(request)) {

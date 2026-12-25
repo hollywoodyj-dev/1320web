@@ -12,20 +12,18 @@
 
 | File | Role |
 | --- | --- |
-| `src/current/soulsync-kingdom-1320-v0.3.10-1320web-bridge.html` | **Preview current.** v0.3.9 UI + official birth → `POST /api/soulsync-kingdom/blueprints/resolve`. Reflect → `POST /api/soulsync-kingdom/reflect`. |
+| `src/current/soulsync-kingdom-1320-v0.3.10-1320web-bridge.html` | **Current.** v0.3.9 UI + official birth → `POST /api/soulsync-kingdom/blueprints/resolve`. Reflect → `POST /api/soulsync-kingdom/reflect`. Served at `/soulsync-kingdom`. |
 | `src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev.html` | Offline handoff candidate (v0.3.9). Clean; no `#selftest`. Not served on Preview. |
 | `src/current/soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev-selftest.html` | Test-only twin (hook line only). |
 | `src/archive-superseded/soulsync-kingdom-1320-v0.2.4-1320web-bridge.html` | Prior bridge build (archived 2026-12-14). |
-| `REQUEST_FOR_1320WEB_AGENT.md` | Original route request. Preview routes now exist; production remains blocked. |
+| `REQUEST_FOR_1320WEB_AGENT.md` | Original route request. Same-origin resolve and reflect routes now exist. |
 | `src/frozen-baseline-v0.2.2/` | Read-only baseline. |
 | `docs/data/SoulSync_Kingdom_1320_Data_Pack_for_Claude_v0.2.3.md` | Official Data Pack. Input sources only — not arithmetic. |
 
 ## What this folder is not
 
-- Not wired into Next.js pages, Preview, or production.
 - Not a second copy of the private 1320 algorithm.
-- Not authorized for public launch.
-- Official WebP fixtures were **not** copied here on purpose.
+- Official WebP fixtures were **not** copied here on purpose. The live report card paths are reused when a published file exists.
 
 ## How the bridge talks to 1320
 

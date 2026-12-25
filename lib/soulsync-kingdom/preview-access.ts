@@ -5,7 +5,7 @@ const PRODUCTION_HOSTS = new Set([
   "www.thesoulprofile.com",
 ]);
 
-/** Preview and local development only. Production hosts never serve Kingdom. */
+/** Serve Kingdom on local, Preview, and production hosts. */
 export function isSoulSyncKingdomPreviewEnabled(request: Request): boolean {
   let host = "";
   try {
@@ -13,8 +13,8 @@ export function isSoulSyncKingdomPreviewEnabled(request: Request): boolean {
   } catch {
     return false;
   }
-  if (PRODUCTION_HOSTS.has(host)) return false;
-  if (process.env.VERCEL_ENV === "production") return false;
+  if (PRODUCTION_HOSTS.has(host)) return true;
+  if (process.env.VERCEL_ENV === "production") return true;
   if (process.env.VERCEL_ENV === "preview") return true;
   return process.env.NODE_ENV !== "production";
 }

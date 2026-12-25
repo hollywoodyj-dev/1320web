@@ -21,7 +21,7 @@ function clientKey(request: Request): string {
   return forwarded || request.headers.get("x-real-ip") || "local";
 }
 
-/** POST /api/soulsync-kingdom/reflect — Preview-only one-sentence reflection of tonight's choices. */
+/** POST /api/soulsync-kingdom/reflect — one-sentence reflection of tonight's choices. */
 export async function POST(request: Request) {
   const requestId = createRequestId();
   if (!isSoulSyncKingdomPreviewEnabled(request)) {

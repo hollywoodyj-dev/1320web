@@ -38,7 +38,7 @@ const CHOICE_LABEL: Record<string, string> = {
   "s2:none": "关系：现在不进入这段关系",
   "s0:blank": "留白：留一片空白",
   "s0:word": "留白：把一个词暂时放下",
-  "s0:carry": "留白：带着它离开",
+  "s0:carry": "留白：带着它走",
   "s0:wait": "留白：不急着回答",
   "s0:back": "留白：返回地图",
   "s1:lamp_walk": "本源：提着灯往前走几步",
@@ -69,7 +69,6 @@ const CHOICE_LABEL: Record<string, string> = {
   "s0:stone": "留白：把石头暂放在门边",
   "s0:leaf": "留白：看一片叶子落下",
   "s0:pass": "留白：安静走过去",
-  "s0:carry": "留白：带着它继续走",
 };
 
 const RELATION_LABEL: Record<string, string> = {

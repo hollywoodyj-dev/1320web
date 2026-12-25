@@ -144,6 +144,8 @@ async function main() {
   assert(page.status === 200, "bridge page status");
   assert(html.includes("/api/soulsync-kingdom/blueprints/resolve"), "bridge calls resolve");
   assert(html.includes("Browser never holds BLUEPRINT_EXPERIENCE_API_KEY"), "bridge states the key stays off the browser");
+  assert(html.includes("Phase B v0.3.10"), "preview serves the 1320web bridge build");
+  assert(!html.includes("Adapter1320.compute("), "official path does not use silent demo compute");
   assert(!/Bearer\s+[A-Za-z0-9]{8,}/.test(html), "bridge html has no bearer token");
 
   const productionPage = await kingdomPage(

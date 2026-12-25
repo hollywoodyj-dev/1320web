@@ -11,7 +11,7 @@ const GAME_FILE = path.join(
   "soulsync-kingdom-1320",
   "src",
   "current",
-  "soulsync-kingdom-1320-v0.3.9-handoff-candidate-dev.html",
+  "soulsync-kingdom-1320-v0.3.10-1320web-bridge.html",
 );
 
 const PRIVATE_HEADERS = {
@@ -19,7 +19,7 @@ const PRIVATE_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive",
 };
 
-/** GET /soulsync-kingdom — serve SoulSync Kingdom v0.3.9 (offline handoff). Preview only. */
+/** GET /soulsync-kingdom — serve SoulSync Kingdom v0.3.10 1320web bridge. Preview only. */
 export async function GET(request: Request) {
   if (!isSoulSyncKingdomPreviewEnabled(request)) {
     return new NextResponse("Not found.", {
@@ -30,7 +30,11 @@ export async function GET(request: Request) {
 
   try {
     const html = await readFile(GAME_FILE, "utf8");
-    if (!html.includes("Phase B v0.3.9") || html.includes("window.__ssk")) {
+    if (
+      !html.includes("Phase B v0.3.10") ||
+      !html.includes("/api/soulsync-kingdom/blueprints/resolve") ||
+      html.includes("window.__ssk")
+    ) {
       return new NextResponse("Game file is not available.", {
         status: 503,
         headers: { ...PRIVATE_HEADERS, "Content-Type": "text/plain; charset=utf-8" },

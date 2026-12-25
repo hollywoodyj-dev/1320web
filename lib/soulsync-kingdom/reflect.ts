@@ -7,10 +7,18 @@ const CHOICE_KEYS = new Set(["module", "choice", "relation"]);
 const MODULES = ["s1", "s3", "s2", "s0"] as const;
 
 const CHOICES: Record<(typeof MODULES)[number], ReadonlySet<string>> = {
-  s1: new Set(["part", "some", "no", "rename", "unsure"]),
-  s3: new Set(["stay", "observe"]),
-  s2: new Set(["say", "need", "dist", "look", "none"]),
-  s0: new Set(["blank", "word", "carry", "wait", "back"]),
+  s1: new Set([
+    "part", "some", "no", "rename", "unsure",
+    "lamp_walk", "lamp_rest", "lamp_look",
+    "seed_look", "seed_water", "seed_space",
+    "river_follow", "river_listen", "river_leaf",
+    "mountain_rest", "mountain_walk", "mountain_look",
+    "door_peek", "door_open", "door_wait",
+    "fire_warm", "fire_watch", "fire_tend",
+  ]),
+  s3: new Set(["stay", "observe", "confirm"]),
+  s2: new Set(["say", "need", "dist", "look", "none", "approach", "distance", "observe", "unsure", "pass"]),
+  s0: new Set(["blank", "word", "carry", "wait", "back", "sit", "stone", "leaf", "pass"]),
 };
 
 const RELATIONS = new Set<string>(["family", "friend", "close", "peer", "past", "none"]);
@@ -33,6 +41,35 @@ const CHOICE_LABEL: Record<string, string> = {
   "s0:carry": "留白：带着它离开",
   "s0:wait": "留白：不急着回答",
   "s0:back": "留白：返回地图",
+  "s1:lamp_walk": "本源：提着灯往前走几步",
+  "s1:lamp_rest": "本源：把灯放在身旁坐一会儿",
+  "s1:lamp_look": "本源：把灯举高看看周围",
+  "s1:seed_look": "本源：蹲下来看看嫩芽",
+  "s1:seed_water": "本源：给嫩芽浇一点水",
+  "s1:seed_space": "本源：给嫩芽留一点空间",
+  "s1:river_follow": "本源：沿着河走一小段",
+  "s1:river_listen": "本源：坐在岸边听水声",
+  "s1:river_leaf": "本源：放一片叶子看它漂走",
+  "s1:mountain_rest": "本源：在山脚坐一会儿",
+  "s1:mountain_walk": "本源：沿山路走几步看看",
+  "s1:mountain_look": "本源：抬头看山与月亮",
+  "s1:door_peek": "本源：从门缝向里看一眼",
+  "s1:door_open": "本源：把门推开一点",
+  "s1:door_wait": "本源：在门口先站一会儿",
+  "s1:fire_warm": "本源：靠近篝火暖暖手",
+  "s1:fire_watch": "本源：坐远一点看火光",
+  "s1:fire_tend": "本源：拨一拨木柴",
+  "s3:confirm": "节奏：把此刻的节奏停下来",
+  "s2:approach": "关系：想靠近一点",
+  "s2:distance": "关系：想拉开一点距离",
+  "s2:observe": "关系：看看倒影也看看自己",
+  "s2:unsure": "关系：说不清，先停一会儿",
+  "s2:pass": "关系：今天先路过这里",
+  "s0:sit": "留白：坐下来听一会儿风",
+  "s0:stone": "留白：把石头暂放在门边",
+  "s0:leaf": "留白：看一片叶子落下",
+  "s0:pass": "留白：安静走过去",
+  "s0:carry": "留白：带着它继续走",
 };
 
 const RELATION_LABEL: Record<string, string> = {
